@@ -22118,8 +22118,8 @@
         },
         {
           "name": "Terence G Clancy DDS",
-          "reviews": 224,
-          "rating": 4.9,
+          "reviews": 225,
+          "rating": 4.8,
           "checked": "2026-12-04"
         },
         {
@@ -22135,6 +22135,12 @@
           "checked": "2026-12-04"
         },
         {
+          "name": "Chestnut Dental Care",
+          "reviews": 106,
+          "rating": 5,
+          "checked": "2026-12-04"
+        },
+        {
           "name": "Marcos & Marcos DDS",
           "reviews": 106,
           "rating": 5,
@@ -22143,12 +22149,6 @@
         {
           "name": "Yenba Bui Sing, DMD",
           "reviews": 106,
-          "rating": 5,
-          "checked": "2026-12-04"
-        },
-        {
-          "name": "Chestnut Dental Care",
-          "reviews": 105,
           "rating": 5,
           "checked": "2026-12-04"
         },
@@ -22228,7 +22228,7 @@
           "name": "Aashvi Smiles Dental Group",
           "reviews": 7,
           "rating": 5,
-          "checked": "2026-12-03"
+          "checked": "2026-12-04"
         },
         {
           "name": "Dr. Robert J. Pelzar, DMD",
@@ -22264,9 +22264,9 @@
     "rankChange7": 0,
     "next": {
       "name": "Terence G Clancy DDS",
-      "reviews": 224,
-      "toPass": 22,
-      "gain30": 1
+      "reviews": 225,
+      "toPass": 23,
+      "gain30": 2
     },
     "behind": {
       "name": "Avalon Dental - Dr. Elizabeth Dinh",
