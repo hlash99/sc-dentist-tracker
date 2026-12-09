@@ -100,7 +100,7 @@
     transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 6px rgba(255,122,89,.55))}
   .ring .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
   .ring .mid b{font-size:1.45rem;font-weight:850;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-  .ring .mid span{font-size:.6rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-top:1px}
+  .ring .mid > span{font-size:.6rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-top:1px}
   .hero.champ .ring{display:none}
 
   .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 18px}
@@ -288,7 +288,7 @@
     .rankbig small{display:block;margin-top:6px;font-size:.9rem}
     .ring{width:84px;height:84px}
     .ring .mid b{font-size:1.15rem}
-    .ring .mid span{font-size:.52rem}
+    .ring .mid > span{font-size:.52rem}
     .msg{font-size:.98rem}
     .stat .v{font-size:1.25rem}
     .meter-label{flex-direction:column;gap:3px;font-size:.74rem}
