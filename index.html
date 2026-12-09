@@ -9,68 +9,131 @@
 <title>San Carlos Dentist Review Tracker</title>
 <style>
   :root{
-    --bg:#0a141f; --panel:#121f30; --panel2:#16273c; --ink:#eaf2fc; --muted:#8fa6bd;
-    --gold:#ffd34d; --teal:#3ec9c4; --us:#ff7a59; --usbg:rgba(255,122,89,.12);
+    --bg:#070d17; --panel:#101b2b; --panel2:#16273c; --ink:#eef4fc; --muted:#8fa6bd;
+    --gold:#ffd34d; --teal:#3ec9c4; --us:#ff7a59; --pink:#ff5fa2; --violet:#8b7bff; --usbg:rgba(255,122,89,.12);
     --up:#4ade80; --down:#f87171;
-    --line:rgba(255,255,255,.07);
+    --line:rgba(255,255,255,.08);
+    --glass:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
   }
+  @property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
   *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg)}
   body{
-    margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    background:
-      radial-gradient(1100px 520px at 75% -12%, #1c3c5e 0%, transparent 60%),
-      radial-gradient(800px 500px at -10% 30%, #14283f 0%, transparent 55%),
-      var(--bg);
+    margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:transparent;
     color:var(--ink); min-height:100vh; -webkit-font-smoothing:antialiased;
     overflow-x:hidden; padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
   }
-  .wrap{max-width:960px;margin:0 auto;padding:30px 20px 80px}
+  /* slow-drifting aurora behind everything (transform-only, so it stays cheap on a phone) */
+  .aurora{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+  .aurora i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;opacity:.55;will-change:transform}
+  .aurora i:nth-child(1){left:-25vmax;top:-30vmax;background:radial-gradient(circle,rgba(62,201,196,.30),transparent 62%);animation:drift1 26s ease-in-out infinite alternate}
+  .aurora i:nth-child(2){right:-30vmax;top:-20vmax;background:radial-gradient(circle,rgba(139,123,255,.30),transparent 62%);animation:drift2 32s ease-in-out infinite alternate}
+  .aurora i:nth-child(3){left:-10vmax;bottom:-40vmax;background:radial-gradient(circle,rgba(255,122,89,.22),transparent 62%);animation:drift3 38s ease-in-out infinite alternate}
+  @keyframes drift1{to{transform:translate(18vmax,22vmax) scale(1.15)}}
+  @keyframes drift2{to{transform:translate(-20vmax,26vmax) scale(.9)}}
+  @keyframes drift3{to{transform:translate(24vmax,-18vmax) scale(1.2)}}
+  .wrap{max-width:960px;margin:0 auto;padding:30px 20px 80px;position:relative}
   .lbl-short{display:none}
 
-  .crumb{font-size:.82rem;margin-bottom:8px}
+  .crumb{font-size:.82rem;margin-bottom:10px}
   .crumb a{color:var(--muted);text-decoration:none;transition:color .12s}
   .crumb a:hover{color:var(--teal)}
-  header h1{font-size:1.9rem;margin:0 0 4px;letter-spacing:-.02em}
+  header h1{font-size:2rem;margin:0 0 6px;letter-spacing:-.025em;font-weight:800;line-height:1.15}
+  header h1 .ico{display:inline-block;animation:bob 3.4s ease-in-out infinite;filter:drop-shadow(0 4px 14px rgba(62,201,196,.45))}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-4px) rotate(6deg)}}
+  .grad{
+    background:linear-gradient(92deg,#fff 0%,#bfe9ff 35%,var(--teal) 60%,var(--violet) 100%);
+    background-size:200% 100%;-webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:transparent;animation:sheen 9s ease-in-out infinite alternate;
+  }
+  @keyframes sheen{to{background-position:100% 0}}
   header p{color:var(--muted);margin:0;font-size:.95rem}
   .updated{
-    display:inline-flex;align-items:center;gap:7px;margin-top:12px;
-    font-size:.78rem;color:var(--muted);background:var(--panel);
-    border:1px solid var(--line);border-radius:99px;padding:5px 12px;
+    display:inline-flex;align-items:center;gap:7px;margin-top:14px;
+    font-size:.78rem;color:#b9cbe0;background:rgba(16,27,43,.7);
+    border:1px solid rgba(74,222,128,.22);border-radius:99px;padding:6px 13px;
+    box-shadow:0 0 24px rgba(74,222,128,.08);
   }
   .updated .pulse{width:7px;height:7px;border-radius:99px;background:var(--up);box-shadow:0 0 0 0 rgba(74,222,128,.5);animation:pulse 2.2s infinite}
   @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.45)}70%{box-shadow:0 0 0 7px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
 
   /* ---- hero ---- */
   .hero{
-    margin:26px 0 14px; padding:24px; border-radius:20px;
-    background:linear-gradient(135deg,#17324e,#0f2034); border:1px solid var(--line);
+    margin:26px 0 14px; padding:24px; border-radius:22px;
+    background:
+      radial-gradient(500px 240px at 100% 0%,rgba(255,122,89,.20),transparent 65%),
+      radial-gradient(420px 220px at 0% 100%,rgba(62,201,196,.16),transparent 65%),
+      linear-gradient(140deg,#1a3452,#0f1f33 60%,#0c1828);
+    border:1px solid var(--line);
     position:relative; overflow:hidden;
+    box-shadow:0 20px 60px -20px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.02) inset;
   }
+  /* rotating light around the hero's edge */
+  .hero::before{
+    content:'';position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;
+    background:conic-gradient(from var(--ang),transparent 0 62%,rgba(255,122,89,.9) 74%,rgba(255,211,77,.95) 80%,rgba(62,201,196,.6) 88%,transparent 96%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;
+    animation:spin 7s linear infinite;
+  }
+  @keyframes spin{to{--ang:360deg}}
   .hero::after{content:'';position:absolute;inset:0;background:radial-gradient(420px 180px at 85% 0%,rgba(255,211,77,.07),transparent 70%);pointer-events:none}
-  .hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap}
-  .rankbig{font-size:3.4rem;font-weight:800;line-height:1;margin:0;letter-spacing:-.03em}
-  .rankbig small{font-size:1.05rem;color:var(--muted);font-weight:600;letter-spacing:0}
-  .msg{font-size:1.1rem;margin:12px 0 0;font-weight:600}
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 18px}
-  .stat{
-    background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;
-    padding:12px 14px;
+  .hero > *:not(.champ-crown){position:relative;z-index:1}
+  .hero-top{display:flex;align-items:center;justify-content:space-between;gap:18px}
+  .hero-top > div:first-child{min-width:0;flex:1}
+  .rankbig{font-size:3.6rem;font-weight:900;line-height:1;margin:0;letter-spacing:-.04em}
+  .rankbig .rk-num{
+    background:linear-gradient(135deg,#fff 10%,#ffd9cc 45%,var(--us) 100%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+    filter:drop-shadow(0 6px 26px rgba(255,122,89,.35));
   }
-  .stat .k{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
-  .stat .v{font-size:1.45rem;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums}
-  .stat .v .unit{display:block;font-size:.72rem;color:var(--muted);font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .stat .v.up{color:var(--up)} .stat .v.gap{color:var(--gold)}
+  .rankbig small{font-size:1.05rem;color:var(--muted);font-weight:600;letter-spacing:0}
+  .rankbig small b{color:var(--ink);font-variant-numeric:tabular-nums}
+  .msg{font-size:1.1rem;margin:12px 0 0;font-weight:650}
 
-  .meter{height:14px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden;border:1px solid var(--line);position:relative}
+  /* progress ring: our count as a share of the leader's */
+  .ring{flex:none;width:108px;height:108px;position:relative}
+  .ring svg{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+  .ring .trk{fill:none;stroke:rgba(255,255,255,.08);stroke-width:9}
+  .ring .arc{fill:none;stroke:url(#ringgrad);stroke-width:9;stroke-linecap:round;stroke-dasharray:289;stroke-dashoffset:289;
+    transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 6px rgba(255,122,89,.55))}
+  .ring .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .ring .mid b{font-size:1.45rem;font-weight:850;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .ring .mid span{font-size:.6rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-top:1px}
+  .hero.champ .ring{display:none}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 18px}
+  .stat{
+    background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+    border:1px solid var(--line);border-radius:15px;
+    padding:12px 14px;position:relative;overflow:hidden;
+    animation:pop .6s cubic-bezier(.2,.9,.3,1.25) both;
+    transition:transform .2s, border-color .2s;
+  }
+  .stat::before{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--teal),var(--violet));opacity:.75}
+  .stat:nth-child(2)::before{background:linear-gradient(90deg,var(--us),var(--pink))}
+  .stat:nth-child(3)::before,.stat:nth-child(4)::before{background:linear-gradient(90deg,var(--gold),var(--us))}
+  .stat:nth-child(5)::before,.stat:nth-child(6)::before{background:linear-gradient(90deg,var(--up),var(--teal))}
+  .stat:nth-child(1){animation-delay:.05s}.stat:nth-child(2){animation-delay:.1s}.stat:nth-child(3){animation-delay:.15s}
+  .stat:nth-child(4){animation-delay:.2s}.stat:nth-child(5){animation-delay:.25s}.stat:nth-child(6){animation-delay:.3s}
+  .stat:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.16)}
+  @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+  .stat .k{font-size:.66rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .stat .v{font-size:1.5rem;font-weight:850;margin-top:4px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .stat .v .unit{display:block;font-size:.72rem;color:var(--muted);font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0}
+  .stat .v.up{color:var(--up);text-shadow:0 0 18px rgba(74,222,128,.35)} .stat .v.gap{color:var(--gold);text-shadow:0 0 18px rgba(255,211,77,.3)}
+
+  .meter{height:14px;border-radius:99px;background:rgba(255,255,255,.08);overflow:visible;border:1px solid var(--line);position:relative}
   .meter > i{
     display:block;height:100%;border-radius:99px;width:0;
-    background:linear-gradient(90deg,var(--us),var(--gold));
+    background:linear-gradient(90deg,var(--pink),var(--us) 45%,var(--gold));
+    box-shadow:0 0 16px rgba(255,122,89,.55);
     transition:width 1.3s cubic-bezier(.2,.8,.2,1);position:relative;overflow:hidden;
   }
   .meter > i::after{
     content:'';position:absolute;inset:0;
-    background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);
+    background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);
     transform:translateX(-100%);animation:shimmer 2.8s 1.4s infinite;
   }
   @keyframes shimmer{to{transform:translateX(100%)}}
@@ -83,56 +146,80 @@
     box-shadow:0 0 0 1px rgba(255,211,77,.22), 0 12px 55px rgba(255,211,77,.14);
   }
   .hero.champ::after{background:radial-gradient(560px 260px at 85% 0%,rgba(255,211,77,.24),transparent 70%)}
-  .hero.champ .rankbig{color:var(--gold);text-shadow:0 0 32px rgba(255,211,77,.5)}
+  .hero.champ .rankbig .rk-num{background:linear-gradient(135deg,#fff6d9,var(--gold));-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 28px rgba(255,211,77,.55))}
   .hero.champ .msg{color:var(--gold)}
   .hero.champ .stat{border-color:rgba(255,211,77,.22)}
   .champ-crown{
-    position:absolute;top:10px;right:18px;font-size:3rem;line-height:1;pointer-events:none;
+    position:absolute;top:10px;right:18px;font-size:3rem;line-height:1;pointer-events:none;z-index:2;
     animation:crownfloat 2.6s ease-in-out infinite;
     filter:drop-shadow(0 6px 18px rgba(255,211,77,.55));
   }
   @keyframes crownfloat{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-9px) rotate(8deg)}}
 
   /* ---- leaderboard ---- */
-  .board-panel{margin-top:26px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:8px 18px 14px;overflow:hidden}
+  .board-panel{margin-top:26px;background:var(--glass),rgba(16,27,43,.72);border:1px solid var(--line);border-radius:20px;padding:8px 18px 14px;overflow:hidden;box-shadow:0 18px 50px -24px rgba(0,0,0,.7)}
   table{width:100%;border-collapse:collapse;font-size:.95rem}
   th,td{padding:13px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
   tr:last-child td{border-bottom:none}
   th{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
   td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-  td.name-cell{overflow-wrap:anywhere}
-  tbody tr{animation:rise .5s both}
+  td.name-cell{overflow-wrap:anywhere;position:relative;z-index:0}
+  /* share-of-leader bar behind each practice name */
+  td.name-cell::before{
+    content:'';position:absolute;left:0;top:7px;bottom:7px;width:var(--w,0%);z-index:-1;border-radius:8px;
+    background:linear-gradient(90deg,rgba(94,127,160,.20),rgba(94,127,160,.04));
+    transform-origin:left;animation:grow 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0ms);
+  }
+  @keyframes grow{from{transform:scaleX(0)}}
+  tbody tr{animation:rise .5s both;transition:background .2s}
+  tbody tr:hover{background:rgba(255,255,255,.035)}
   @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-  tr.us{background:var(--usbg)}
+  tbody tr:nth-child(-n+3) td.name-cell::before{background:linear-gradient(90deg,rgba(255,211,77,.16),rgba(255,211,77,.02))}
+  tr.us{background:linear-gradient(90deg,rgba(255,122,89,.22),rgba(255,95,162,.07) 70%,transparent)}
+  tr.us:hover{background:linear-gradient(90deg,rgba(255,122,89,.28),rgba(255,95,162,.09) 70%,transparent)}
   tr.us td{font-weight:700}
-  .badge{display:inline-block;font-size:.68rem;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--us);color:#1a0d08;margin-left:8px;vertical-align:middle}
+  tr.us td:first-child{box-shadow:inset 3px 0 0 var(--us)}
+  tr.us td.name-cell::before{background:linear-gradient(90deg,rgba(255,122,89,.32),rgba(255,95,162,.06));box-shadow:0 0 22px rgba(255,122,89,.18)}
+  .badge{
+    display:inline-block;font-size:.66rem;font-weight:850;padding:2px 8px;border-radius:99px;margin-left:8px;vertical-align:middle;
+    background:linear-gradient(90deg,var(--us),var(--pink),var(--us));background-size:200% 100%;color:#1a0d08;
+    animation:badgeglow 2.4s ease-in-out infinite;letter-spacing:.04em;
+  }
+  @keyframes badgeglow{0%,100%{background-position:0 0;box-shadow:0 0 0 0 rgba(255,122,89,.5)}50%{background-position:100% 0;box-shadow:0 0 12px 2px rgba(255,122,89,.45)}}
   .rankcell{font-weight:700;color:var(--muted)}
   tr.us .rankcell{color:var(--us)}
-  .medal{font-size:1.05rem}
+  .medal{font-size:1.05rem;display:inline-block}
+  tbody tr:first-child .medal{animation:bob 3s ease-in-out infinite}
   .mv{font-size:.7rem;font-weight:800;margin-left:4px;vertical-align:middle}
   .mv.up{color:var(--up)} .mv.down{color:var(--down)}
-  .stars{color:var(--gold);font-size:.82rem}
-  td a{color:var(--teal);text-decoration:none}
+  .stars{color:var(--gold);font-size:.82rem;text-shadow:0 0 8px rgba(255,211,77,.5)}
+  td a{color:#7fdcd8;text-decoration:none}
   td a:hover{text-decoration:underline;opacity:.85}
-  tr.us td a{color:var(--us)}
-  .delta{display:inline-block;min-width:38px;font-variant-numeric:tabular-nums;font-size:.8rem;font-weight:700;border-radius:8px;padding:2px 7px}
-  .delta.pos{color:var(--up);background:rgba(74,222,128,.1)}
+  tr.us td a{color:#ffb39d}
+  .delta{display:inline-block;min-width:38px;font-variant-numeric:tabular-nums;font-size:.8rem;font-weight:700;border-radius:8px;padding:2px 7px;text-align:center}
+  .delta.pos{color:var(--up);background:rgba(74,222,128,.13);box-shadow:0 0 0 1px rgba(74,222,128,.18) inset}
   .delta.zero{color:var(--muted)}
-  .delta.neg{color:var(--down);background:rgba(248,113,113,.1)}
-  .spark{display:block;margin-left:auto}
+  .delta.neg{color:var(--down);background:rgba(248,113,113,.13);box-shadow:0 0 0 1px rgba(248,113,113,.2) inset}
+  .spark{display:block;margin-left:auto;overflow:visible}
   .spark-flat{color:var(--muted);font-size:.8rem}
 
-  /* ---- trend panel ---- */
-  .panel{margin-top:26px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 22px;position:relative}
-  .panel h2{font-size:1.05rem;margin:0 0 14px}
-  canvas#trend{width:100%;height:240px;display:block;touch-action:pan-y;cursor:crosshair}
+  /* ---- panels ---- */
+  .panel{margin-top:26px;background:var(--glass),rgba(16,27,43,.72);border:1px solid var(--line);border-radius:20px;padding:20px 22px;position:relative;box-shadow:0 18px 50px -24px rgba(0,0,0,.7)}
+  .panel::before,.board-panel::before{content:'';position:absolute;left:22px;right:22px;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);pointer-events:none}
+  .board-panel{position:relative}
+  .panel h2{font-size:1.08rem;margin:0 0 14px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+  .panel h2::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.14),transparent);margin-left:6px}
+  canvas#trend{width:100%;height:250px;display:block;touch-action:pan-y;cursor:crosshair}
   .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);margin-top:10px}
   .legend span{display:inline-flex;align-items:center;gap:6px}
-  .dot{width:10px;height:10px;border-radius:99px;display:inline-block}
+  .dot{width:10px;height:10px;border-radius:99px;display:inline-block;box-shadow:0 0 8px currentColor}
+  .nowdot{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:99px;background:var(--us);pointer-events:none;display:none;
+    box-shadow:0 0 0 0 rgba(255,122,89,.6);animation:ping 2s infinite}
+  @keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,122,89,.6)}80%{box-shadow:0 0 0 14px rgba(255,122,89,0)}100%{box-shadow:0 0 0 0 rgba(255,122,89,0)}}
   #tip{
     position:absolute;display:none;pointer-events:none;z-index:5;
-    background:#0d1928;border:1px solid rgba(255,255,255,.14);border-radius:10px;
-    padding:8px 11px;font-size:.78rem;line-height:1.5;box-shadow:0 8px 24px rgba(0,0,0,.45);
+    background:rgba(10,20,34,.94);border:1px solid rgba(255,255,255,.16);border-radius:11px;
+    padding:8px 11px;font-size:.78rem;line-height:1.5;box-shadow:0 10px 30px rgba(0,0,0,.5);
     white-space:nowrap;
   }
   #tip b{font-variant-numeric:tabular-nums}
@@ -144,36 +231,47 @@
   .rungs{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
   .rung{
     display:flex;align-items:center;gap:12px;flex-wrap:wrap;
-    background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;
-    padding:10px 14px;font-size:.88rem;
+    background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:13px;
+    padding:10px 14px;font-size:.88rem;transition:transform .2s,border-color .2s;position:relative;overflow:hidden;
   }
+  .rung:hover{transform:translateX(3px);border-color:rgba(255,255,255,.15)}
   .rung .rk{font-weight:800;color:var(--muted);min-width:30px}
   .rung .nm{font-weight:600;flex:1;min-width:150px;overflow-wrap:anywhere}
   .rung .need{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
   .rung .eta{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
   .rung .eta.soon{color:var(--up)}
   .rung .eta.far{color:var(--muted)}
-  .rung.crown-rung{border-color:rgba(255,211,77,.35);background:rgba(255,211,77,.06)}
+  .rung .rbar{flex-basis:100%;height:5px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:-2px}
+  .rung .rbar i{display:block;height:100%;width:var(--p,0%);border-radius:99px;background:linear-gradient(90deg,var(--us),var(--gold));
+    transform-origin:left;animation:grow 1.2s cubic-bezier(.2,.8,.2,1) both}
+  .rung.crown-rung{border-color:rgba(255,211,77,.4);background:linear-gradient(120deg,rgba(255,211,77,.12),rgba(255,211,77,.03));box-shadow:0 0 26px -8px rgba(255,211,77,.35)}
   .rung.crown-rung .rk,.rung.crown-rung .eta{color:var(--gold)}
-  .predict-note{color:var(--muted);font-size:.75rem;margin:12px 0 0}
+  .rung.t-bad{box-shadow:inset 3px 0 0 rgba(248,113,113,.75)}
+  .rung.t-ok{box-shadow:inset 3px 0 0 rgba(74,222,128,.75)}
+  .rung.t-info{box-shadow:inset 3px 0 0 rgba(255,211,77,.7)}
+  .predict-note{color:var(--muted);font-size:.75rem;margin:12px 0 0;line-height:1.5}
 
   /* ---- review ledger panel ---- */
   .ledger-head{font-size:.95rem;line-height:1.6;margin:0}
   .ledger-head b.ok{color:var(--up)} .ledger-head b.bad{color:var(--down)}
   .ledger-facts{display:flex;flex-wrap:wrap;gap:6px 8px;margin:12px 0 0;padding:0;list-style:none}
-  .ledger-facts li{font-size:.76rem;color:var(--muted);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:99px;padding:4px 10px;white-space:nowrap}
+  .ledger-facts li{font-size:.76rem;color:var(--muted);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:99px;padding:4px 10px;white-space:nowrap}
   .ledger-facts li b{color:var(--ink);font-variant-numeric:tabular-nums}
   .rung .when{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:52px}
   .rung .tag{font-size:.68rem;font-weight:800;border-radius:99px;padding:2px 8px;white-space:nowrap}
-  .rung .tag.bad{color:var(--down);background:rgba(248,113,113,.12)}
-  .rung .tag.ok{color:var(--up);background:rgba(74,222,128,.12)}
-  .rung .tag.info{color:var(--gold);background:rgba(255,211,77,.1)}
+  .rung .tag.bad{color:var(--down);background:rgba(248,113,113,.14)}
+  .rung .tag.ok{color:var(--up);background:rgba(74,222,128,.14)}
+  .rung .tag.info{color:var(--gold);background:rgba(255,211,77,.12)}
   .rung .why{flex-basis:100%;color:var(--muted);font-size:.78rem;overflow-wrap:anywhere}
   .subhead{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:16px 0 0}
 
   footer{margin-top:36px;font-size:.78rem;color:var(--muted);line-height:1.6}
   footer a{color:var(--teal)}
   canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+
+  /* panels glide in as they scroll into view (only when JS is running) */
+  .js-reveal .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+  .js-reveal .reveal.in{opacity:1;transform:none}
 
   /* ---- phones ---- */
   @media (max-width:640px){
@@ -182,15 +280,19 @@
   }
   @media (max-width:560px){
     .wrap{padding:18px 14px 56px}
-    header h1{font-size:1.35rem;line-height:1.2}
+    header h1{font-size:1.4rem;line-height:1.2}
     header p{font-size:.85rem}
-    .hero{padding:18px 16px;border-radius:16px;margin:20px 0 10px}
-    .rankbig{font-size:2.5rem}
+    .hero{padding:18px 16px;border-radius:18px;margin:20px 0 10px}
+    .hero-top{gap:12px}
+    .rankbig{font-size:2.7rem}
     .rankbig small{display:block;margin-top:6px;font-size:.9rem}
+    .ring{width:84px;height:84px}
+    .ring .mid b{font-size:1.15rem}
+    .ring .mid span{font-size:.52rem}
     .msg{font-size:.98rem}
-    .stat .v{font-size:1.2rem}
+    .stat .v{font-size:1.25rem}
     .meter-label{flex-direction:column;gap:3px;font-size:.74rem}
-    .board-panel{padding:2px 8px 6px;border-radius:14px}
+    .board-panel{padding:2px 8px 6px;border-radius:16px}
     th,td{padding:11px 8px;font-size:.88rem}
     th{font-size:.58rem;letter-spacing:.03em}
     .lbl-full{display:none}
@@ -198,23 +300,29 @@
     .medal{font-size:.95rem}
     .badge{margin-left:5px}
     .delta{min-width:32px;padding:2px 5px;font-size:.74rem}
-    .panel{padding:16px 14px;margin-top:22px}
-    canvas#trend{height:210px}
+    .panel{padding:16px 14px;margin-top:22px;border-radius:16px}
+    canvas#trend{height:220px}
     .rung{padding:9px 10px;font-size:.8rem;gap:8px}
     .champ-crown{font-size:2.2rem;top:8px;right:12px}
   }
   @media (max-width:380px){
     th,td{padding:10px 5px;font-size:.82rem}
-    header h1{font-size:1.2rem}
+    header h1{font-size:1.22rem}
+    .ring{width:72px;height:72px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+    .js-reveal .reveal{opacity:1;transform:none}
   }
 </style>
 </head>
 <body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <canvas id="confetti"></canvas>
 <div class="wrap">
   <header>
     <div class="crumb"><a href="https://hlash99.github.io/">← hlash99 dashboard</a></div>
-    <h1>🦷 San Carlos GP Dentist Review Tracker</h1>
+    <h1><span class="ico">🦷</span> <span class="grad">San Carlos GP Dentist Review Tracker</span></h1>
     <p>Google review counts for general-practice dentists in San Carlos, CA — most to least.</p>
     <div class="updated" id="updated" style="display:none"><span class="pulse"></span><span id="updatedtext"></span></div>
   </header>
@@ -225,20 +333,25 @@
         <p class="rankbig" id="rankbig">—</p>
         <p class="msg" id="msg"></p>
       </div>
+      <div class="ring" id="ring" aria-hidden="true">
+        <svg viewBox="0 0 108 108"><defs><linearGradient id="ringgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5fa2"/><stop offset=".5" stop-color="#ff7a59"/><stop offset="1" stop-color="#ffd34d"/></linearGradient></defs>
+          <circle class="trk" cx="54" cy="54" r="46"/><circle class="arc" id="ringarc" cx="54" cy="54" r="46"/></svg>
+        <div class="mid"><b id="ringpct">0%</b><span>of leader</span></div>
+      </div>
     </div>
     <div class="stats" id="statgrid"></div>
     <div class="meter"><i id="meterfill" style="width:0%"></i></div>
     <div class="meter-label"><span id="meterleft"></span><span id="meterright"></span></div>
   </section>
 
-  <section class="panel" id="predictpanel" style="display:none">
+  <section class="panel reveal" id="predictpanel" style="display:none">
     <h2>🔮 Path to #1 — projected pass dates</h2>
     <p class="predict-head" id="predicthead"></p>
     <ul class="rungs" id="rungs"></ul>
     <p class="predict-note" id="predictnote"></p>
   </section>
 
-  <section class="board-panel">
+  <section class="board-panel reveal">
     <table id="board">
       <thead>
         <tr>
@@ -254,10 +367,11 @@
     </table>
   </section>
 
-  <section class="panel" id="trendpanel">
+  <section class="panel reveal" id="trendpanel">
     <h2>📈 Our trend over time</h2>
     <canvas id="trend"></canvas>
     <div id="tip"></div>
+    <span class="nowdot" id="nowdot"></span>
     <div class="legend">
       <span><i class="dot" style="background:var(--us)"></i> Our review count</span>
       <span><i class="dot" style="background:var(--gold)"></i> Leader's count</span>
@@ -266,7 +380,7 @@
     <p class="single-note" id="milestones" style="display:none"></p>
   </section>
 
-  <section class="panel" id="ledgerpanel" style="display:none">
+  <section class="panel reveal" id="ledgerpanel" style="display:none">
     <h2>🧾 Review ledger — removals watch</h2>
     <p class="ledger-head" id="ledgerhead"></p>
     <ul class="ledger-facts" id="ledgerfacts"></ul>
@@ -283,6 +397,45 @@
 </div>
 
 <script>
+/* ── Motion helpers (look only — no effect on the data) ─────────────── */
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let trendPending = false;
+// Animated number: <span data-to="123" data-key="..."> counts up from the value it showed last time.
+const lastCounts = new Map();
+function cnt(v, key, sign){
+  const txt = (sign && v >= 0 ? '+' : '') + Math.round(v).toLocaleString();
+  return `<span class="cnt" data-to="${v}" data-key="${key}"${sign?' data-sign="1"':''}>${txt}</span>`;
+}
+function countUp(root){
+  root.querySelectorAll('[data-to]').forEach(el => {
+    const to = +el.dataset.to, key = el.dataset.key, sign = el.dataset.sign === '1';
+    const from = lastCounts.has(key) ? lastCounts.get(key) : 0;
+    lastCounts.set(key, to);
+    const fmt = v => (sign && to >= 0 ? '+' : '') + Math.round(v).toLocaleString();
+    if(REDUCED || from === to){ el.textContent = fmt(to); return; }
+    const t0 = performance.now(), dur = 1200;
+    const step = now => {
+      const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = fmt(from + (to - from) * e);
+      if(k < 1) requestAnimationFrame(step);
+    };
+    el.textContent = fmt(from);
+    requestAnimationFrame(step);
+  });
+}
+// Panels glide in as they scroll into view; the trend chart draws itself when it arrives.
+(function(){
+  const els = document.querySelectorAll('.reveal');
+  if(REDUCED || !('IntersectionObserver' in window)){ els.forEach(e => e.classList.add('in')); return; }
+  document.documentElement.classList.add('js-reveal');
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if(!e.isIntersecting) return;
+    e.target.classList.add('in'); io.unobserve(e.target);
+    if(e.target.id === 'trendpanel' && trendPending){ trendPending = false; drawTrend(true); }
+  }), { threshold: 0.08 });
+  els.forEach(e => io.observe(e));
+})();
+
 const OUR_NAME = "Edgewood Dental";
 // Snapshots sometimes spell the same practice with en dashes vs hyphens; match on a normalized key.
 const norm = s => s.toLowerCase().replace(/[–—]/g,'-').replace(/\s+/g,' ').trim();
@@ -414,9 +567,10 @@ function render(data){
       }
     }
 
+    const share = list[0].reviews ? Math.min(100, d.reviews / list[0].reviews * 100) : 0;
     tr.innerHTML =
       `<td class="num rankcell">${medal}${i+1}${move}</td>`+
-      `<td class="name-cell"><a href="${mapsUrl}" target="_blank" rel="noopener">${escapeHtml(d.name)}</a>${isUs?'<span class="badge">US</span>':''}</td>`+
+      `<td class="name-cell" style="--w:${share.toFixed(1)}%;--d:${i*45+150}ms"><a href="${mapsUrl}" target="_blank" rel="noopener">${escapeHtml(d.name)}</a>${isUs?'<span class="badge">US</span>':''}</td>`+
       `<td class="num spark-col">${sparkline(history.get(k)||[], isUs?'#ff7a59':'#5e7fa0')}</td>`+
       `<td class="num">${delta}</td>`+
       `<td class="num">${d.reviews.toLocaleString()}</td>`+
@@ -437,7 +591,7 @@ function render(data){
     celebrate(ourIdx+1, list.length, list[ourIdx], leader);
   }
 
-  drawTrend();
+  drawTrend(true);
   renderMilestones(list, ourIdx, history);
   LATEST_DATE = latest.date;
   OUR_HIST = history.get(OUR_KEY) || [];
@@ -459,15 +613,16 @@ function statCards(us, rank, list, ourHist){
   const grid = document.getElementById('statgrid');
   grid.innerHTML =
     card('Rank', `#${rank} <span class="unit">of ${list.length}</span>`) +
-    card('Our reviews', us.reviews.toLocaleString()) +
-    card('Gap to #1', rank===1 ? '👑 0' : gap.toLocaleString(), rank===1?'':'gap') +
+    card('Our reviews', cnt(us.reviews, 'ours')) +
+    card('Gap to #1', rank===1 ? '👑 0' : cnt(gap, 'gap'), rank===1?'':'gap') +
     card('To pass next', above
-      ? `${(above.reviews - us.reviews + 1).toLocaleString()} <span class="unit" title="${escapeHtml(above.name)}">${escapeHtml(shorten(above.name))}</span>`
+      ? `${cnt(above.reviews - us.reviews + 1, 'next')} <span class="unit" title="${escapeHtml(above.name)}">${escapeHtml(shorten(above.name))}</span>`
       : `👑 <span class="unit">we're #1</span>`, above?'gap':'') +
     card('Lead over next', below
-      ? `+${(us.reviews - below.reviews).toLocaleString()} <span class="unit" title="${escapeHtml(below.name)}">${escapeHtml(shorten(below.name))}</span>`
+      ? `${cnt(us.reviews - below.reviews, 'lead', true)} <span class="unit" title="${escapeHtml(below.name)}">${escapeHtml(shorten(below.name))}</span>`
       : `— <span class="unit">last place</span>`, below?'up':'') +
-    card('Last 7 days', (gain7>=0?'+':'')+gain7, gain7>0?'up':'');
+    card('Last 7 days', cnt(gain7, 'g7', true), gain7>0?'up':'');
+  countUp(grid);
   function card(k,v,cls){ return `<div class="stat"><div class="k">${k}</div><div class="v ${cls||''}">${v}</div></div>`; }
 }
 
@@ -606,7 +761,8 @@ function renderPrediction(list, ourIdx, history){
       if(d <= 30) cls = 'soon';
     }
     li.innerHTML = `<span class="rk">#${i+1}</span><span class="nm">${escapeHtml(p.name)}</span>` +
-      `<span class="need">${needP} to pass · ${paceStr(r)}</span><span class="eta ${cls}">${eta}</span>`;
+      `<span class="need">${needP} to pass · ${paceStr(r)}</span><span class="eta ${cls}">${eta}</span>` +
+      `<span class="rbar" title="Our count as a share of theirs"><i style="--p:${Math.min(100, us.reviews / p.reviews * 100).toFixed(1)}%"></i></span>`;
     rungs.appendChild(li);
   }
 }
@@ -614,11 +770,18 @@ function renderPrediction(list, ourIdx, history){
 function celebrate(rank, total, us, leader){
   const rankbig = document.getElementById('rankbig');
   const msg = document.getElementById('msg');
-  rankbig.innerHTML = (rank===1?'🏆 #1':'#'+rank) + ` <small>of ${total} · ${us.reviews.toLocaleString()} reviews</small>`;
+  rankbig.innerHTML = (rank===1 ? '🏆 <span class="rk-num">#1</span>' : `<span class="rk-num">#${rank}</span>`) +
+    ` <small>of ${total} · <b>${cnt(us.reviews, 'herorev')}</b> reviews</small>`;
+  countUp(rankbig);
 
   const gap = leader.reviews - us.reviews;
   const pct = Math.round((us.reviews / leader.reviews) * 100);
   requestAnimationFrame(()=>{ document.getElementById('meterfill').style.width = Math.max(4, pct) + '%'; });
+  const ringPct = Math.min(100, pct);
+  requestAnimationFrame(()=>{ document.getElementById('ringarc').style.strokeDashoffset = (289 * (1 - ringPct/100)).toFixed(1); });
+  const rp = document.getElementById('ringpct');
+  rp.innerHTML = cnt(ringPct, 'ring') + '%';
+  countUp(rp);
   document.getElementById('meterleft').textContent = us.reviews.toLocaleString() + ' reviews';
   document.getElementById('meterright').textContent = rank===1 ? '👑 You are the leader' : leader.reviews.toLocaleString() + ' (leader: ' + shorten(leader.name) + ')';
 
@@ -716,7 +879,7 @@ function renderLedger(){
   missEl.innerHTML = ''; logEl.innerHTML = ''; facts.innerHTML = '';
   const fact = (k,v) => { const li = document.createElement('li'); li.innerHTML = `${k} <b>${v}</b>`; facts.appendChild(li); };
   const row = (el, when, tag, cls, name, why) => {
-    const li = document.createElement('li'); li.className = 'rung';
+    const li = document.createElement('li'); li.className = 'rung t-' + cls;
     li.innerHTML = `<span class="when">${when}</span><span class="tag ${cls}">${tag}</span><span class="nm">${name}</span>` +
       (why ? `<span class="why">${why}</span>` : '');
     el.appendChild(li);
@@ -786,6 +949,7 @@ setInterval(loadLedger, 10 * 60 * 1000);
 document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') loadLedger(); });
 
 /* ---- per-row sparkline (inline SVG) ---- */
+let sparkSeq = 0;
 function sparkline(points, color){
   if(points.length < 2) return '<span class="spark-flat">—</span>';
   const w=84,h=26,p=3;
@@ -794,21 +958,24 @@ function sparkline(points, color){
   const X=i=>p+(w-2*p)*i/(vals.length-1);
   const Y=v=>h-p-(h-2*p)*(v-min)/span;
   const d=vals.map((v,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
+  const gid = 'sg' + (++sparkSeq);
   return `<svg class="spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true">`+
+    `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".35"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs>`+
+    `<path d="${d} L${X(vals.length-1).toFixed(1)},${h} L${X(0).toFixed(1)},${h} Z" fill="url(#${gid})" stroke="none"/>`+
     `<path d="${d}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>`+
     `<circle cx="${X(vals.length-1).toFixed(1)}" cy="${Y(vals[vals.length-1]).toFixed(1)}" r="2.6" fill="${color}"/></svg>`;
 }
 
 /* ---- trend chart (dependency-free canvas, with hover tooltip) ---- */
-let trendSeries = [], trendGeom = null;
-function drawTrend(){
+let trendSeries = [], trendGeom = null, trendAnim = null;
+function drawTrend(animate){
   const cv = document.getElementById('trend');
+  const nowdot = document.getElementById('nowdot');
   if(SNAPS.length < 2){ document.getElementById('singlenote').style.display='block'; }
   const dpr = window.devicePixelRatio || 1;
   const W = cv.clientWidth, H = cv.clientHeight || 240;
   cv.width = W*dpr; cv.height = H*dpr;
   const ctx = cv.getContext('2d'); ctx.scale(dpr,dpr);
-  ctx.clearRect(0,0,W,H);
   const pad = {l:44,r:14,t:14,b:28};
 
   trendSeries = SNAPS.map(s=>{
@@ -824,45 +991,85 @@ function drawTrend(){
   const Y = v => H-pad.b - (H-pad.t-pad.b) * (v/maxY);
   trendGeom = {X,Y,pad,W,H};
 
-  // grid + y labels
-  ctx.strokeStyle='rgba(255,255,255,.07)'; ctx.fillStyle='#8fa6bd'; ctx.font='11px -apple-system,sans-serif';
-  for(let g=0; g<=4; g++){
-    const v = Math.round(maxY*g/4), y=Y(v);
-    ctx.beginPath(); ctx.moveTo(pad.l,y); ctx.lineTo(W-pad.r,y); ctx.stroke();
-    ctx.fillText(v.toLocaleString(), 6, y+4);
-  }
-  // x labels: up to 6, evenly spaced in time (each on the snapshot nearest that moment)
-  const nLab = Math.min(xs, 6);
-  ctx.fillStyle='#8fa6bd'; ctx.textAlign='center';
-  let lastLab = -1;
-  for(let j=0;j<nLab;j++){
-    const target = nLab===1 ? t0 : t0 + tSpan*j/(nLab-1);
-    let i = 0, bd = Infinity;
-    trendSeries.forEach((s,q)=>{ const dd = Math.abs(dms(s.date)-target); if(dd < bd){ bd = dd; i = q; } });
-    if(i === lastLab) continue;
-    lastLab = i;
-    ctx.fillText(trendSeries[i].date.slice(5).replace('-','/'), X(i), H-8);
-  }
-  ctx.textAlign='left';
-
   const area=(key,color)=>{
     if(xs<2) return;
     const grad = ctx.createLinearGradient(0,pad.t,0,H-pad.b);
-    grad.addColorStop(0, color+'33'); grad.addColorStop(1, color+'00');
+    grad.addColorStop(0, color+'40'); grad.addColorStop(.6, color+'10'); grad.addColorStop(1, color+'00');
     ctx.fillStyle=grad; ctx.beginPath();
     trendSeries.forEach((s,i)=>{ const x=X(i),y=Y(s[key]); i?ctx.lineTo(x,y):ctx.moveTo(x,y); });
     ctx.lineTo(X(xs-1),H-pad.b); ctx.lineTo(X(0),H-pad.b); ctx.closePath(); ctx.fill();
   };
-  const line=(key,color)=>{
-    ctx.strokeStyle=color; ctx.lineWidth=2.5; ctx.lineJoin='round'; ctx.beginPath();
+  const line=(key,stroke,glow)=>{
+    ctx.save();
+    ctx.strokeStyle=stroke; ctx.lineWidth=2.6; ctx.lineJoin='round'; ctx.lineCap='round';
+    ctx.shadowColor=glow; ctx.shadowBlur=12;
+    ctx.beginPath();
     trendSeries.forEach((s,i)=>{ const x=X(i),y=Y(s[key]); i?ctx.lineTo(x,y):ctx.moveTo(x,y); });
-    ctx.stroke();
-    ctx.fillStyle=color;
-    trendSeries.forEach((s,i)=>{ ctx.beginPath(); ctx.arc(X(i),Y(s[key]),3.5,0,7); ctx.fill(); });
+    ctx.stroke(); ctx.restore();
   };
-  area('leader','#ffd34d'); area('us','#ff7a59');
-  line('leader','#ffd34d');
-  line('us','#ff7a59');
+  const endDot=(key,color)=>{
+    const x=X(xs-1), y=Y(trendSeries[xs-1][key]);
+    ctx.save(); ctx.fillStyle=color; ctx.shadowColor=color; ctx.shadowBlur=14;
+    ctx.beginPath(); ctx.arc(x,y,4.5,0,7); ctx.fill();
+    ctx.shadowBlur=0; ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(x,y,1.8,0,7); ctx.fill(); ctx.restore();
+  };
+
+  function paint(prog){
+    ctx.clearRect(0,0,W,H);
+    // grid + y labels
+    ctx.strokeStyle='rgba(255,255,255,.06)'; ctx.fillStyle='#8fa6bd'; ctx.font='11px -apple-system,sans-serif';
+    ctx.setLineDash([3,5]);
+    for(let g=0; g<=4; g++){
+      const v = Math.round(maxY*g/4), y=Y(v);
+      ctx.beginPath(); ctx.moveTo(pad.l,y); ctx.lineTo(W-pad.r,y); ctx.stroke();
+      ctx.fillText(v.toLocaleString(), 6, y+4);
+    }
+    ctx.setLineDash([]);
+    // x labels: up to 6, evenly spaced in time (each on the snapshot nearest that moment)
+    const nLab = Math.min(xs, 6);
+    ctx.fillStyle='#8fa6bd'; ctx.textAlign='center';
+    let lastLab = -1;
+    for(let j=0;j<nLab;j++){
+      const target = nLab===1 ? t0 : t0 + tSpan*j/(nLab-1);
+      let i = 0, bd = Infinity;
+      trendSeries.forEach((s,q)=>{ const dd = Math.abs(dms(s.date)-target); if(dd < bd){ bd = dd; i = q; } });
+      if(i === lastLab) continue;
+      lastLab = i;
+      ctx.fillText(trendSeries[i].date.slice(5).replace('-','/'), X(i), H-8);
+    }
+    ctx.textAlign='left';
+
+    // series, revealed left to right while animating
+    ctx.save();
+    ctx.beginPath(); ctx.rect(0, 0, pad.l + (W-pad.l-pad.r)*prog + 8, H); ctx.clip();
+    area('leader','#ffd34d'); area('us','#ff7a59');
+    const usStroke = ctx.createLinearGradient(pad.l,0,W-pad.r,0);
+    usStroke.addColorStop(0,'#ff5fa2'); usStroke.addColorStop(1,'#ff7a59');
+    line('leader','#ffd34d','rgba(255,211,77,.55)');
+    line('us',usStroke,'rgba(255,122,89,.7)');
+    if(xs===1 || prog>=1){ endDot('leader','#ffd34d'); endDot('us','#ff7a59'); }
+    ctx.restore();
+
+    if(prog>=1 && xs>=2){
+      nowdot.style.left = (cv.offsetLeft + X(xs-1)) + 'px';
+      nowdot.style.top = (cv.offsetTop + Y(trendSeries[xs-1].us)) + 'px';
+      nowdot.style.display = 'block';
+    } else nowdot.style.display = 'none';
+  }
+
+  if(trendAnim){ cancelAnimationFrame(trendAnim); trendAnim = null; }
+  if(!animate || REDUCED || xs < 2){ paint(1); return; }
+  const panel = document.getElementById('trendpanel');
+  if(document.documentElement.classList.contains('js-reveal') && !panel.classList.contains('in')){
+    trendPending = true; paint(0); return;   // draw when it scrolls into view
+  }
+  const start = performance.now(), dur = 1500;
+  const step = now => {
+    const k = Math.min(1, (now-start)/dur);
+    paint(1 - Math.pow(1-k, 3));
+    trendAnim = k < 1 ? requestAnimationFrame(step) : null;
+  };
+  trendAnim = requestAnimationFrame(step);
 }
 
 /* hover tooltip */
