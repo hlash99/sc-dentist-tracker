@@ -22994,35 +22994,184 @@
           "checked": "2026-12-09"
         }
       ]
+    },
+    {
+      "date": "2026-12-10",
+      "dentists": [
+        {
+          "name": "Donald J. Curia, DDS & Beverley Chiang, DDS",
+          "reviews": 410,
+          "rating": 5,
+          "checked": "2026-12-10"
+        },
+        {
+          "name": "Frank Hsu, DDS",
+          "reviews": 285,
+          "rating": 4.9,
+          "checked": "2026-12-10"
+        },
+        {
+          "name": "Terence G Clancy DDS",
+          "reviews": 225,
+          "rating": 4.8,
+          "checked": "2026-12-10"
+        },
+        {
+          "name": "Edgewood Dental",
+          "reviews": 206,
+          "rating": 5,
+          "checked": "2026-12-10"
+        },
+        {
+          "name": "Avalon Dental - Dr. Elizabeth Dinh",
+          "reviews": 142,
+          "rating": 4.9,
+          "checked": "2026-12-10"
+        },
+        {
+          "name": "Chestnut Dental Care",
+          "reviews": 106,
+          "rating": 5,
+          "checked": "2026-12-10"
+        },
+        {
+          "name": "Marcos & Marcos DDS",
+          "reviews": 106,
+          "rating": 5,
+          "checked": "2026-12-10"
+        },
+        {
+          "name": "Yenba Bui Sing, DMD",
+          "reviews": 106,
+          "rating": 5,
+          "checked": "2026-12-10"
+        },
+        {
+          "name": "Valerie Gilman, DDS - San Carlos",
+          "reviews": 105,
+          "rating": 4.9,
+          "checked": "2026-12-10"
+        },
+        {
+          "name": "Held and Lau DDS",
+          "reviews": 92,
+          "rating": 4.8,
+          "checked": "2026-12-10"
+        },
+        {
+          "name": "Klebaner Alek DDS",
+          "reviews": 92,
+          "rating": 5,
+          "checked": "2026-12-10"
+        },
+        {
+          "name": "Dr. Dipty P. Parikh, DDS",
+          "reviews": 52,
+          "rating": 4.9,
+          "checked": "2026-12-10"
+        },
+        {
+          "name": "Chow & Ysaac Family Dentistry",
+          "reviews": 26,
+          "rating": 5,
+          "checked": "2026-12-10"
+        },
+        {
+          "name": "John A. Boghossian, DDS",
+          "reviews": 25,
+          "rating": 4.8,
+          "checked": "2026-12-09"
+        },
+        {
+          "name": "City Dental Group San Carlos",
+          "reviews": 23,
+          "rating": 4.8,
+          "checked": "2026-12-10"
+        },
+        {
+          "name": "Dr. Melinda Reynard, DDS",
+          "reviews": 15,
+          "rating": 4.9,
+          "checked": "2026-12-08"
+        },
+        {
+          "name": "Laurel Dental San Carlos",
+          "reviews": 13,
+          "rating": 4.4,
+          "checked": "2026-12-10"
+        },
+        {
+          "name": "Nancy Ruth Kaher, D.D.S.",
+          "reviews": 13,
+          "rating": 5,
+          "checked": "2026-12-08"
+        },
+        {
+          "name": "Urgent Dental Service",
+          "reviews": 13,
+          "rating": 4.4,
+          "checked": "2026-12-09"
+        },
+        {
+          "name": "Dr. Carliza A. Marcos, DDS",
+          "reviews": 8,
+          "rating": 5,
+          "checked": "2026-12-09"
+        },
+        {
+          "name": "Aashvi Smiles Dental Group",
+          "reviews": 7,
+          "rating": 5,
+          "checked": "2026-12-10"
+        },
+        {
+          "name": "Dr. Robert J. Pelzar, DMD",
+          "reviews": 7,
+          "rating": 4.7,
+          "checked": "2026-12-09"
+        },
+        {
+          "name": "Laurel Street Smiles",
+          "reviews": 6,
+          "rating": 5,
+          "checked": "2026-12-08"
+        },
+        {
+          "name": "Durk K Hong DDS",
+          "reviews": 4,
+          "rating": 4.8,
+          "checked": "2026-12-09"
+        }
+      ]
     }
   ],
   "summary": {
-    "asOf": "2026-12-09",
+    "asOf": "2026-12-10",
     "practice": "Edgewood Dental",
     "tracked": true,
     "rank": 4,
     "of": 24,
-    "reviews": 205,
+    "reviews": 206,
     "rating": 5,
     "gain7": 3,
-    "gain30": 8,
+    "gain30": 9,
     "rankChange7": 0,
     "next": {
       "name": "Terence G Clancy DDS",
       "reviews": 225,
-      "toPass": 21,
+      "toPass": 20,
       "gain30": 2
     },
     "behind": {
       "name": "Avalon Dental - Dr. Elizabeth Dinh",
-      "reviews": 141,
+      "reviews": 142,
       "lead": 64,
-      "gain30": 0
+      "gain30": 1
     },
     "leader": {
       "name": "Donald J. Curia, DDS & Beverley Chiang, DDS",
       "reviews": 410,
-      "gap": 205
+      "gap": 204
     },
     "drops": [
       {
@@ -23032,10 +23181,10 @@
       }
     ],
     "ledger": {
-      "listed": 206,
+      "listed": 207,
       "missing": 1,
       "lastFullSweep": "2026-12-05",
-      "lastCheck": "2026-12-09",
+      "lastCheck": "2026-12-10",
       "removed30": 1,
       "restored30": 0,
       "edited30": 2
