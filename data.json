@@ -23143,10 +23143,159 @@
           "checked": "2026-12-09"
         }
       ]
+    },
+    {
+      "date": "2026-12-11",
+      "dentists": [
+        {
+          "name": "Donald J. Curia, DDS & Beverley Chiang, DDS",
+          "reviews": 410,
+          "rating": 5,
+          "checked": "2026-12-11"
+        },
+        {
+          "name": "Frank Hsu, DDS",
+          "reviews": 286,
+          "rating": 4.9,
+          "checked": "2026-12-11"
+        },
+        {
+          "name": "Terence G Clancy DDS",
+          "reviews": 225,
+          "rating": 4.8,
+          "checked": "2026-12-11"
+        },
+        {
+          "name": "Edgewood Dental",
+          "reviews": 206,
+          "rating": 5,
+          "checked": "2026-12-11"
+        },
+        {
+          "name": "Avalon Dental - Dr. Elizabeth Dinh",
+          "reviews": 142,
+          "rating": 4.9,
+          "checked": "2026-12-11"
+        },
+        {
+          "name": "Chestnut Dental Care",
+          "reviews": 106,
+          "rating": 5,
+          "checked": "2026-12-11"
+        },
+        {
+          "name": "Marcos & Marcos DDS",
+          "reviews": 106,
+          "rating": 5,
+          "checked": "2026-12-11"
+        },
+        {
+          "name": "Yenba Bui Sing, DMD",
+          "reviews": 106,
+          "rating": 5,
+          "checked": "2026-12-11"
+        },
+        {
+          "name": "Valerie Gilman, DDS - San Carlos",
+          "reviews": 105,
+          "rating": 4.9,
+          "checked": "2026-12-11"
+        },
+        {
+          "name": "Held and Lau DDS",
+          "reviews": 92,
+          "rating": 4.8,
+          "checked": "2026-12-11"
+        },
+        {
+          "name": "Klebaner Alek DDS",
+          "reviews": 92,
+          "rating": 5,
+          "checked": "2026-12-11"
+        },
+        {
+          "name": "Dr. Dipty P. Parikh, DDS",
+          "reviews": 52,
+          "rating": 4.9,
+          "checked": "2026-12-11"
+        },
+        {
+          "name": "Chow & Ysaac Family Dentistry",
+          "reviews": 26,
+          "rating": 5,
+          "checked": "2026-12-11"
+        },
+        {
+          "name": "John A. Boghossian, DDS",
+          "reviews": 25,
+          "rating": 4.8,
+          "checked": "2026-12-09"
+        },
+        {
+          "name": "City Dental Group San Carlos",
+          "reviews": 23,
+          "rating": 4.8,
+          "checked": "2026-12-11"
+        },
+        {
+          "name": "Dr. Melinda Reynard, DDS",
+          "reviews": 15,
+          "rating": 4.9,
+          "checked": "2026-12-11"
+        },
+        {
+          "name": "Laurel Dental San Carlos",
+          "reviews": 13,
+          "rating": 4.4,
+          "checked": "2026-12-11"
+        },
+        {
+          "name": "Nancy Ruth Kaher, D.D.S.",
+          "reviews": 13,
+          "rating": 5,
+          "checked": "2026-12-10"
+        },
+        {
+          "name": "Urgent Dental Service",
+          "reviews": 13,
+          "rating": 4.4,
+          "checked": "2026-12-09"
+        },
+        {
+          "name": "Dr. Carliza A. Marcos, DDS",
+          "reviews": 8,
+          "rating": 5,
+          "checked": "2026-12-11"
+        },
+        {
+          "name": "Aashvi Smiles Dental Group",
+          "reviews": 7,
+          "rating": 5,
+          "checked": "2026-12-10"
+        },
+        {
+          "name": "Dr. Robert J. Pelzar, DMD",
+          "reviews": 7,
+          "rating": 4.7,
+          "checked": "2026-12-10"
+        },
+        {
+          "name": "Laurel Street Smiles",
+          "reviews": 6,
+          "rating": 5,
+          "checked": "2026-12-11"
+        },
+        {
+          "name": "Durk K Hong DDS",
+          "reviews": 4,
+          "rating": 4.8,
+          "checked": "2026-12-09"
+        }
+      ]
     }
   ],
   "summary": {
-    "asOf": "2026-12-10",
+    "asOf": "2026-12-11",
     "practice": "Edgewood Dental",
     "tracked": true,
     "rank": 4,
@@ -23154,7 +23303,7 @@
     "reviews": 206,
     "rating": 5,
     "gain7": 3,
-    "gain30": 9,
+    "gain30": 8,
     "rankChange7": 0,
     "next": {
       "name": "Terence G Clancy DDS",
@@ -23184,7 +23333,7 @@
       "listed": 207,
       "missing": 1,
       "lastFullSweep": "2026-12-05",
-      "lastCheck": "2026-12-10",
+      "lastCheck": "2026-12-11",
       "removed30": 1,
       "restored30": 0,
       "edited30": 2
