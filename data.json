@@ -23763,7 +23763,7 @@
         },
         {
           "name": "Edgewood Dental",
-          "reviews": 206,
+          "reviews": 208,
           "rating": 5,
           "checked": "2026-12-15"
         },
@@ -23896,27 +23896,27 @@
     "tracked": true,
     "rank": 4,
     "of": 24,
-    "reviews": 206,
+    "reviews": 208,
     "rating": 5,
-    "gain7": 2,
-    "gain30": 7,
+    "gain7": 4,
+    "gain30": 9,
     "rankChange7": 0,
     "next": {
       "name": "Terence G Clancy DDS",
       "reviews": 225,
-      "toPass": 20,
+      "toPass": 18,
       "gain30": 2
     },
     "behind": {
       "name": "Avalon Dental - Dr. Elizabeth Dinh",
       "reviews": 142,
-      "lead": 64,
+      "lead": 66,
       "gain30": 1
     },
     "leader": {
       "name": "Donald J. Curia, DDS & Beverley Chiang, DDS",
       "reviews": 410,
-      "gap": 204
+      "gap": 202
     },
     "drops": [
       {
