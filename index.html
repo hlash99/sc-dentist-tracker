@@ -657,13 +657,13 @@ function etaPhrase(days){
   const n = Math.ceil(days);
   if(n <= 0) return 'any moment now';
   if(days > 365) return 'over a year out at this pace';
-  const d = new Date(LATEST_MS + days*864e5);
+  const d = new Date(LATEST_MS + n*864e5);       // counts land once a day, so the date is the next whole day
   return '≈ ' + d.toLocaleDateString(undefined, {weekday:'short', ...etaDateOpts(d)}) + ` (~${n} day${n===1?'':'s'})`;
 }
 function etaShort(days){
   if(Math.ceil(days) <= 0) return 'any moment';
   if(days > 365) return '1+ year';
-  const d = new Date(LATEST_MS + days*864e5);
+  const d = new Date(LATEST_MS + Math.ceil(days)*864e5);
   return '≈ ' + d.toLocaleDateString(undefined, etaDateOpts(d)) + ` · ${Math.ceil(days)}d`;
 }
 const paceStr = r => (r>=0?'+':'') + r.toFixed(2) + '/day';
@@ -695,7 +695,7 @@ function closingBacktest(history, rivalKeys){
   return { mae, n: errs.length, cover: errs.filter(e => e <= mae).length/errs.length };
 }
 function etaDay(days){
-  const d = new Date(LATEST_MS + days*864e5);
+  const d = new Date(LATEST_MS + Math.ceil(days)*864e5);
   return d.toLocaleDateString(undefined, etaDateOpts(d));
 }
 
@@ -719,11 +719,15 @@ function renderPrediction(list, ourIdx, history){
   if(ourIdx === 0){
     const two = list[1];
     if(!two){ head.textContent = '👑 We are #1 — and the only practice tracked.'; return; }
-    const theirRate = paceOf(history.get(keyOf(two.name))) ?? 0;
+    const theirRate = paceOf(history.get(keyOf(two.name)));
     const lead = us.reviews - two.reviews;
     let threat = "They aren't gaining on us at the current pace — the crown is safe. 🛡️";
     if(theirRate - ourRate > 0.01){
       threat = `At current pace they'd catch us ${etaPhrase((lead+1)/(theirRate-ourRate))} — keep the reviews coming!`;
+    }
+    if(theirRate === null){      // too new to have a pace: unknown, not zero
+      head.innerHTML = `👑 <b>We're #1!</b> Closest challenger is ${escapeHtml(two.name)}, ${lead} review${lead===1?'':'s'} behind. Not enough history on them yet to project a pace.`;
+      return;
     }
     head.innerHTML = `👑 <b>We're #1!</b> Closest challenger is ${escapeHtml(two.name)}, ` +
       `${lead} review${lead===1?'':'s'} behind, growing <b>${paceStr(theirRate)}</b> vs our <b>${paceStr(ourRate)}</b>. ${threat}`;
@@ -731,10 +735,12 @@ function renderPrediction(list, ourIdx, history){
   }
 
   const nxt = list[ourIdx-1];
-  const nrate = paceOf(history.get(keyOf(nxt.name))) ?? 0;
+  const nrate = paceOf(history.get(keyOf(nxt.name)));
   const need = nxt.reviews - us.reviews + 1;
   const closing = ourRate - nrate;
-  if(closing <= 0.01){
+  if(nrate === null){            // too new to have a pace: unknown, not zero
+    head.innerHTML = `Next up: <b>${escapeHtml(nxt.name)}</b> — ${need} more review${need===1?'':'s'} to pass. Not enough history on them yet to project a date.`;
+  } else if(closing <= 0.01){
     head.innerHTML = `Next up: <b>${escapeHtml(nxt.name)}</b> — ${need} more review${need===1?'':'s'} to pass. ` +
       `They're growing <b>${paceStr(nrate)}</b> vs our <b>${paceStr(ourRate)}</b>, so no pass in sight at the current pace — time to rally reviews! 📣`;
   } else {
@@ -753,19 +759,19 @@ function renderPrediction(list, ourIdx, history){
 
   for(let i=ourIdx-1; i>=0; i--){
     const p = list[i];
-    const r = paceOf(history.get(keyOf(p.name))) ?? 0;
+    const r = paceOf(history.get(keyOf(p.name)));
     const needP = p.reviews - us.reviews + 1;
     const close = ourRate - r;
     const li = document.createElement('li');
     li.className = 'rung' + (i===0?' crown-rung':'');
-    let eta = 'not at current pace', cls = 'far';
-    if(close > 0.01){
+    let eta = r === null ? 'not enough history' : 'not at current pace', cls = 'far';
+    if(r !== null && close > 0.01){
       const d = needP/close;
       eta = (i===0?'👑 ':'') + etaShort(d);
       if(d <= 30) cls = 'soon';
     }
     li.innerHTML = `<span class="rk">#${i+1}</span><span class="nm">${escapeHtml(p.name)}</span>` +
-      `<span class="need">${needP} to pass · ${paceStr(r)}</span><span class="eta ${cls}">${eta}</span>` +
+      `<span class="need">${needP} to pass${r === null ? '' : ' · ' + paceStr(r)}</span><span class="eta ${cls}">${eta}</span>` +
       `<span class="rbar" title="Our count as a share of theirs"><i style="--p:${Math.min(100, us.reviews / p.reviews * 100).toFixed(1)}%"></i></span>`;
     rungs.appendChild(li);
   }
