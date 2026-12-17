@@ -320,6 +320,7 @@
 </style>
 </head>
 <body>
+<script src="/gate.js"></script>
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <canvas id="confetti"></canvas>
 <div class="wrap">
@@ -487,14 +488,13 @@ let lastPayload = null, lastFetch = 0;
 async function loadData(){
   lastFetch = Date.now();
   try{
-    const r = await fetch('data.json?_=' + Date.now(), { cache: 'no-store' });
-    const text = await r.text();
+    const text = await dash.text('data.enc.json');   // waits for the password on a new device
     if(text === lastPayload) return;          // nothing new — leave the page alone
     const data = JSON.parse(text);            // parse before committing, so a bad payload can't blank the page
     lastPayload = text;
     render(data);
   }catch(e){
-    if(!lastPayload){ document.getElementById('msg').textContent = 'Could not load data.json'; console.error(e); }
+    if(!lastPayload){ document.getElementById('msg').textContent = 'Could not load the data'; console.error(e); }
     // background refresh failures stay silent — keep showing last-good data
   }
 }
@@ -854,9 +854,7 @@ function renderMilestones(list, ourIdx, history){
 let LEDGER = null, LATEST_DATE = null, OUR_HIST = [], lastLedgerText = null;
 async function loadLedger(){
   try{
-    const r = await fetch('reviews.json?_=' + Date.now(), { cache: 'no-store' });
-    if(!r.ok) return;
-    const text = await r.text();
+    const text = await dash.text('reviews.enc.json');
     if(text === lastLedgerText) return;
     LEDGER = JSON.parse(text);
     lastLedgerText = text;

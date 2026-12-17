@@ -27,24 +27,32 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+      - name: Unlock the encrypted data
+        env:
+          DASH_KEY: ${{ secrets.DASH_KEY }}
+        run: python3 scripts/vault.py open
       - name: Refresh review counts
         env:
           GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
-        run: node fetch.mjs
+        run: python3 scripts/vault.py run -- node fetch.mjs
       - name: Update per-review ledger (our practice)
         env:
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
-        run: node reviews.mjs
+        run: python3 scripts/vault.py run -- node reviews.mjs
       - name: Refresh summary + alerts block (no API calls)
-        run: node summary.mjs || echo "summary skipped"
+        run: python3 scripts/vault.py run -- node summary.mjs || echo "summary skipped"
+      - name: Lock it again
+        env:
+          DASH_KEY: ${{ secrets.DASH_KEY }}
+        run: python3 scripts/vault.py seal
       - name: Commit if changed
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          if [ -n "$(git status --porcelain -- data.json reviews.json)" ]; then
-            git add data.json
-            [ -f reviews.json ] && git add reviews.json
+          if [ -n "$(git status --porcelain -- data.enc.json reviews.enc.json)" ]; then
+            git add data.enc.json
+            [ -f reviews.enc.json ] && git add reviews.enc.json
             git commit -m "update: dentist review counts $(date -u +%Y-%m-%d)"
             git push
           else

@@ -93,3 +93,8 @@ are the worked example.
   (general practice) category. Specialty-only offices (orthodontics, endodontics,
   periodontics, pediatric) are excluded.
 - Review counts change over time; the trend chart fills in as snapshots accumulate.
+
+## Encrypted data
+The data is committed only as `*.enc.json`; the page decrypts it after the hub password is entered.
+To work on it locally: `python3 scripts/vault.py open`, then `seal` before committing. The refresh job does
+the same with the `DASH_KEY` repo secret.
