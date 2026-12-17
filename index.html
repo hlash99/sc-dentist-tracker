@@ -7,6 +7,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <title>San Carlos Dentist Review Tracker</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="88">🦷</text></svg>'>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="Google review counts for general-practice dentists in San Carlos, CA, refreshed daily.">
 <style>
   :root{
     --bg:#070d17; --panel:#101b2b; --panel2:#16273c; --ink:#eef4fc; --muted:#8fa6bd;
@@ -603,17 +606,18 @@ function statCards(us, rank, list, ourHist){
   const gap = leader.reviews - us.reviews;
   // gain over trailing ~7 days (closest snapshot at least 7 days back, else earliest)
   const latestDate = new Date(ourHist[ourHist.length-1].date+'T00:00:00');
-  let base = ourHist[0];
-  for(const p of ourHist){
-    if((latestDate - new Date(p.date+'T00:00:00'))/864e5 >= 7) base = p;
-  }
-  const gain7 = us.reviews - base.reviews;
+  const gainOver = days => {
+    let base = ourHist[0];
+    for(const p of ourHist) if((latestDate - new Date(p.date+'T00:00:00'))/864e5 >= days) base = p;
+    return us.reviews - base.reviews;
+  };
+  const gain7 = gainOver(7), gain30 = gainOver(30);
   const above = rank > 1 ? list[rank-2] : null;
   const below = rank < list.length ? list[rank] : null;
   const grid = document.getElementById('statgrid');
   grid.innerHTML =
-    card('Rank', `#${rank} <span class="unit">of ${list.length}</span>`) +
-    card('Our reviews', cnt(us.reviews, 'ours')) +
+    card('Last 7 days', cnt(gain7, 'g7', true), gain7>0?'up':'') +
+    card('Last 30 days', cnt(gain30, 'g30', true), gain30>0?'up':'') +
     card('Gap to #1', rank===1 ? '👑 0' : cnt(gap, 'gap'), rank===1?'':'gap') +
     card('To pass next', above
       ? `${cnt(above.reviews - us.reviews + 1, 'next')} <span class="unit" title="${escapeHtml(above.name)}">${escapeHtml(shorten(above.name))}</span>`
@@ -621,7 +625,7 @@ function statCards(us, rank, list, ourHist){
     card('Lead over next', below
       ? `${cnt(us.reviews - below.reviews, 'lead', true)} <span class="unit" title="${escapeHtml(below.name)}">${escapeHtml(shorten(below.name))}</span>`
       : `— <span class="unit">last place</span>`, below?'up':'') +
-    card('Last 7 days', cnt(gain7, 'g7', true), gain7>0?'up':'');
+    `<div class="stat" id="missingstat"><div class="k">Not found on Google</div><div class="v">—</div></div>`;
   countUp(grid);
   function card(k,v,cls){ return `<div class="stat"><div class="k">${k}</div><div class="v ${cls||''}">${v}</div></div>`; }
 }
@@ -662,7 +666,7 @@ function etaShort(days){
   const d = new Date(LATEST_MS + days*864e5);
   return '≈ ' + d.toLocaleDateString(undefined, etaDateOpts(d)) + ` · ${Math.ceil(days)}d`;
 }
-const paceStr = r => (r>=0?'+':'') + r.toFixed(1) + '/day';
+const paceStr = r => (r>=0?'+':'') + r.toFixed(2) + '/day';
 
 /* How far off has this pace been? Replay it over the history we have: at each past weekly
    checkpoint, project the gap to each practice above us 28 days ahead from the pace known
@@ -895,8 +899,10 @@ function renderLedger(){
     const ratingNow = r => r.edits && r.edits.length ? r.edits[r.edits.length-1].rating : r.rating;
     const google = OUR_HIST.length ? OUR_HIST[OUR_HIST.length-1].reviews : null;
 
+    const ms = document.querySelector('#missingstat .v');
+    if(ms){ ms.className = 'v' + (missing.length ? ' gap' : ''); ms.innerHTML = `${missing.length} <span class="unit">checked ${md(L.lastFullSweep)}</span>`; }
     head.innerHTML = missing.length
-      ? `<b class="bad">${missing.length} review${missing.length===1?'':'s'} no longer listed on Google.</b> Each was in this ledger and was absent from a later full sweep.`
+      ? `<b class="bad">${missing.length} review${missing.length===1?'':'s'} not found at the ${md(L.lastFullSweep)} full check.</b> Each was in this ledger before and did not come back in that check.`
       : `<b class="ok">No reviews missing.</b> Every review recorded in this ledger was still listed at the last full sweep.`;
     fact('Listed', listed.toLocaleString());
     if(google !== null) fact("Google's count", google.toLocaleString());
