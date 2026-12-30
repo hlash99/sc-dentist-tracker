@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<script src="/duo.js"></script>
 <meta name="theme-color" content="#0a141f" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -317,6 +318,9 @@
     *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
     .js-reveal .reveal{opacity:1;transform:none}
   }
+  /* ---- foldables and small phones ---- */
+  .stat .k,.badge{font-size:.69rem}
+  @media (max-width:560px){th{font-size:.68rem;letter-spacing:0}.ring .mid > span{font-size:.62rem;letter-spacing:0;line-height:1.1;max-width:56px}}
 </style>
 </head>
 <body>
