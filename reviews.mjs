@@ -12,8 +12,11 @@
  *   - our count dropped since the previous snapshot in data.json, or
  *   - the last full sweep is FULL_SWEEP_DAYS or more old,
  * and only if SerpApi's free account endpoint reports enough searches left.
- * Otherwise it does a cheap incremental check (newest-first, normally 1 search) at most
- * once a day, to log new reviews with their author, rating, date and opening text.
+ * Otherwise it does a cheap incremental check to log new reviews with their author, rating,
+ * date and opening text. It reads newest-first until a page has nothing new, so it normally
+ * costs 2 searches when there's a new review and 1 when not. It runs at most once a day, and
+ * only when our count in data.json differs from `lastCheckedCount` (our count at the last
+ * successful check) or either count is missing.
  *
  * Only a completed full sweep can mark a review missing; a missing review that shows up
  * again in a later sweep is marked restored. Both are logged in `events`, as is an `edited`
@@ -129,8 +132,15 @@ async function main() {
     if (left == null || left >= cost + QUOTA_BUFFER) mode = "full";
     else console.log(`reviews: full sweep wanted (${dropped ? "count dropped" : "scheduled"}) but only ${left} searches left (need ~${cost}+${QUOTA_BUFFER}).`);
   }
-  if (!mode && ledger.lastIncremental !== today) mode = "incremental";
-  if (!mode) { console.log("reviews: already checked today — skipping."); return; }
+  const lastCount = ledger.lastCheckedCount ?? null;
+  const countChanged = now == null || lastCount == null || now !== lastCount;
+  if (!mode && ledger.lastIncremental !== today && countChanged) mode = "incremental";
+  if (!mode) {
+    console.log(ledger.lastIncremental === today
+      ? "reviews: already checked today — skipping."
+      : `reviews: count unchanged at ${now} since the last check — skipping.`);
+    return;
+  }
 
   const seen = new Set();
   let added = 0, restored = 0, edited = 0, complete = false;
@@ -195,6 +205,9 @@ async function main() {
       trusted });   // trusted:false = looked truncated, nothing was marked missing
   }
   ledger.lastIncremental = today;   // a full sweep also covers today's incremental check
+  // An empty response or a truncated-looking sweep doesn't count as a successful check: keep the
+  // old count, so a changed one is still looked at on the next day's run.
+  if (mode === "full" ? trusted : seen.size > 0) ledger.lastCheckedCount = now;
 
   ledger.practice = practice;
   ledger.missing = Object.entries(ledger.reviews)

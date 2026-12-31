@@ -14,8 +14,11 @@ and throws a bigger celebration the closer we get to #1.
   stars, review date, first 160 chars, first/last seen). A full sweep (~11 SerpApi
   searches) runs weekly, or right away when our count drops, and flags any review
   that vanished under `missing` and in `events` (type `removed`, or `restored` if it
-  comes back). Other days it does a 1-search check for new reviews. It checks
-  SerpApi's free account endpoint first and skips the sweep if quota is low.
+  comes back). In between, it does a short check for new reviews (usually 2 searches:
+  it reads until a page has nothing new) at most once a day, and only when our count
+  differs from `lastCheckedCount` (our count at the last successful check) or either
+  count is missing; if the count hasn't moved, it uses no searches. Before a sweep it
+  checks SerpApi's free account endpoint and skips the sweep if quota is low.
   A drop triggers one sweep, not one per run that day. Each completed sweep adds a line
   to `sweeps` (reviews fetched vs Google's count), and a known review whose stars change
   or that Google re-dates is logged as an `edited` event (original fields are kept; the
@@ -33,7 +36,7 @@ repo secrets (Actions → Secrets); with neither, the run is a clean no-op:
 
 | Secret | Backend | Cost |
 |---|---|---|
-| `SERPAPI_KEY` | [SerpApi](https://serpapi.com) `google_maps` engine | Free plan (no credit card) — ~2–3 searches/day (each run logs `searches used`); practices missed by discovery are only re-queried every 3 days to keep usage flat |
+| `SERPAPI_KEY` | [SerpApi](https://serpapi.com) `google_maps` engine | Free plan (no credit card) — 2 discovery searches/day, plus ~2 on days our review count changed and ~11 for the weekly sweep (each run logs `searches used`); practices missed by discovery are only re-queried every 7 days to keep usage flat |
 | `GOOGLE_PLACES_API_KEY` | Google Places API (Text Search New) | Free tier, but requires a Google Cloud project with billing attached |
 
 `fetch.mjs` prefers Google Places when both are set. Either backend feeds the same

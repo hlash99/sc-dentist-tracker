@@ -174,7 +174,7 @@ async function main() {
   // 2) refresh any tracked practice that discovery didn't return (dropped out of the top
   //    results). To keep per-run API usage ~flat now that we run twice a day, a missed
   //    practice is only re-queried when its data is FALLBACK_AFTER_DAYS old — small
-  //    offices outside the discovery top-20 still refresh every few days.
+  //    offices outside the discovery top-20 still refresh about once a week.
   const today = todayISO();
   for (const name of roster) {
     if (byKey.has(key(name))) continue;
@@ -209,7 +209,7 @@ async function main() {
   console.log(`Recorded ${date} via ${BACKEND}: ${out.length} practices${newNote}. ${data.ourPractice} = #${rank} (${us ? us.reviews : "?"} reviews).`);
   if (BACKEND === "serpapi") console.log(`searches used this run: ${searchesUsed}`);
 }
-const FALLBACK_AFTER_DAYS = 3;
+const FALLBACK_AFTER_DAYS = 7;
 const daysBetween = (a, b) => Math.round((new Date(b + "T00:00:00") - new Date(a + "T00:00:00")) / 864e5);
 const prevRating = (prev, name) => (prev.dentists.find(d => key(d.name) === key(name)) || {}).rating ?? null;
 const keepLast = (prev, name) => { const d = prev.dentists.find(x => key(x.name) === key(name)); return d ? { ...d, name: canon(d.name) } : { name, reviews: 0, rating: null }; };
